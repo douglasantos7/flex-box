@@ -1,0 +1,105 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+    background: #0c1f2e;
+    min-height: 100vh;
+}
+
+/* Organização dos oito quadros */
+.container {
+    max-width: 1156px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.quadro {
+    display: flex;
+    width: 280px;
+    max-width: 100%;
+    height: 280px;
+    padding: 11px;
+    border: 1px dashed #294860;
+    border-radius: 10px;
+    background: #123047;
+    align-items: flex-start;
+}
+
+.caixa {
+    width: 48px;
+    height: 48px;
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+
+.c1 { background: #8ccbff; }
+.c2 { background: #54a8ee; }
+.c3 { background: #3482cc; }
+.c4 { background: #24609f; }
+
+/* 1 - Espaços iguais entre os blocos e as bordas */
+.q1 {
+    justify-content: space-evenly;
+}
+
+/* 2 - Coluna com a ordem invertida */
+.q2 {
+    flex-direction: column-reverse;
+}
+
+/* 3 - Coluna centralizada com distribuição vertical */
+.q3 {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* 4 - Centralização nos dois eixos */
+.q4 {
+    justify-content: center;
+    align-items: center;
+}
+
+/* 5 - Alinhamento no canto inferior direito */
+.q5 {
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+/* 6 - Segundo bloco ocupa o dobro da largura dos demais */
+.q6 .caixa {
+    flex: 1;
+}
+
+.q6 .caixa:nth-child(2) {
+    flex: 2;
+}
+
+/* 7 - Destaque no terceiro bloco */
+.q7 .caixa:nth-child(3) {
+    background: white;
+}
+
+/* 8 - Duas linhas com dois blocos em cada uma */
+.q8 {
+    flex-wrap: wrap;
+    align-content: stretch;
+}
+
+.q8 .caixa {
+    width: 37.5%;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+@media (max-width: 300px) {
+    .quadro:not(.q8) .caixa {
+        max-width: 25%;
+    }
+}
